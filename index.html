@@ -1,11 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Complete Registration Form</title>
 </head>
 <body>
-    
+  <h1>نموذج تسجيل مستخدم جديد</h1> 
+  <hr>
+  <p>املأ الاستمارة التالية لتسجيل دخول المستخدم والحقول المعلمة ب* اجبارية </p>
+  <form action="thanks.html" method="GET">
+    <fieldset>
+        <legend>البيانات الشخصية</legend>
+        <p>
+            <label for="fullName">الاسم الكامل *</label><br>
+            <input type="text" id="fullName" name="fullName"
+                   placeholder="مثال: الاء النجار "
+                   required minlength="3" maxlength="50" autofocus>
+        </p>
+        <p>
+            <label for="username">اسم المستخدم *</label><br>
+            <input type="text" id="username" name="username"
+                   placeholder="4 خانات على الأقل"
+                   pattern="[a-z A-Z 0-9 _]{4,16}"
+                   title="يتكون اسم المستخدم من 4 الى 16 حرفا انجليزيا أو رقما" 
+                   required>
+        </p>
+        <p>
+            <label for="email">البريد الالكتروني *</label><br>
+            <input type="email" id="email" name="email" dir="ltr"
+                   placeholder="name@example.com" required>
+        </p>
+        <p>
+            <label for="password">كلمة المرور *</label><br>
+            <input type="password" id="password" name="password"
+                   placeholder="8 خانات على الاقل" minlength="8" required>
+        </p>
+        <p>
+            <label for="birthDate">تاريخ الميلاد *</label><br>
+            <input type="date" id="birthDate" name="birthDate"
+                   required min="1980-01-01" max="2010-01-01">
+        </p>
+    </fieldset>
+    <fieldset>
+        <legend>البيانات الأكاديمية</legend>
+        <p>
+            <label for="major">التخصص *</label><br>
+            <select id="major" name="major" required>
+                <option value="">-- اختر تخصصك --</option>
+                <optgroup label="كلية الحاسبات وتكنولوجيا المعلومات">
+                    <option value="eng">هندسة النظم الذكية والمعلومات</option>
+                    <option value="cs">علم الحاسوب</option>
+                    <option value="it">تكنولوجيا المعلومات</option>
+                    <option value="mm">الوسائط المتعددة</option>
+                    <option value="cyber">الأمن السيبراني</option>
+                    <option value="software">هندسة البرمجيات</option>
+                    <option value="other">تخصص اخر</option>
+                </optgroup>
+            </select>          
+        </p>
+        <fieldset>
+            <legend>السنة الدراسية *</legend>
+            <input type="radio" id="year1" name="year" value="1">
+            <label for="year1">الأولى</label>
+            <input type="radio" id="year2" name="year" value="2">
+            <label for="year2">الثانية</label>
+            <input type="radio" id="year3" name="year" value="3">
+            <label for="year3">الثالثة</label>
+            <input type="radio" id="year4" name="year" value="4">
+            <label for="year4">الرابعة</label>
+        </fieldset>  
+        <fieldset>
+            <legend>نوع الجنس *</legend>
+            <input type="radio" id="male" name="gender" value="1">
+            <label for="male">ذكر</label>
+            <input type="radio" id="female" name="gender" value="2">
+            <label for="female">أنثى</label>
+        </fieldset> 
+        <p>
+            <label for="semester">الفصل الدراسي</label><br>
+            <input type="text" id="semester" name="semester" value="الأول 2026/2027" readonly>
+        </p>  
+    </fieldset>
+    <fieldset>
+            <legend>الاهتمامات</legend>
+            <label><input type="checkbox" name="interests" value="web" checked>تطوير الويب</label><br>
+            <label><input type="checkbox" name="interests" value="mobile" checked>تطبيقات الهواتف</label><br>
+            <label><input type="checkbox" name="interests" value="security" checked>أمن المعلومات</label>
+    </fieldset> 
+    <fieldset>
+        <legend>الخبرة</legend>
+            <label for="experience">مستوى الخبرة في البرمجة (من 1 الى 10) </label><br>
+            <input type="range" id="experience" name="experience" min="1" max="10" step="1" value="5">       
+    </fieldset>
+    <fieldset>
+        <legend>معلومات شخصية</legend>
+        <p>
+            <label for="avatar">الصورة الشخصية *</label><br>
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" required>
+        </p>
+        <p>
+            <label for="bio">نبذة مختصرة *</label><br>
+            <textarea id="bio" name="bio" rows="4" 
+            cols="38" placeholder="اكتب 20 حرفا على الأقل"
+            required minlength="20" maxlength="500"></textarea>
+        </p>
+        <input type="hidden" name="source" value="club-website">
+    </fieldset>
+    <p>
+        <button type="submit">ارسال الطلب</button>
+        <button type="reset">مسح الحقول</button>
+    </p>
+  </form>
 </body>
 </html>
